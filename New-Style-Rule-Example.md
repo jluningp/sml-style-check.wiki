@@ -1,6 +1,6 @@
 ### Boolean Blindness
 
-A common style problem we see in student's code revolves around when to use if...then...else expressions and when to use case expressions. Students, who are usually very comfortable with languages that don't have case expressions/statements, will use if...then...else even when a case expression would do the job better. A classic example of this when casing on the value of an option, students will write
+A common style problem we see in students' code revolves around when to use if...then...else expressions and when to use case expressions. Students, who are usually very comfortable with languages that don't have case expressions/statements, will use if...then...else even when a case expression would do the job better. A classic example of this when casing on the value of an option, students will write
 
 ```
 if opt = NONE 
