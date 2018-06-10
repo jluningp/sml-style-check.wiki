@@ -107,4 +107,5 @@ tests/if_option.sml:2.11-3.43 Style: checked for NONE using if
 val it = () : unit
 ```
 
-It prints a little strangely, but I'll get around to using the correct pretty printer soon. 
+It prints a little strangely, but ~I'll get around to using the correct pretty printer soon~ I have literally
+no clue how to use the new AST pretty printer because it's not compatible with the current pretty printer structure.  
