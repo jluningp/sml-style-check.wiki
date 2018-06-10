@@ -45,32 +45,11 @@ Standard ML of New Jersey v110.82 [built: Wed Dec 13 23:38:01 2017]
 [New bindings added.]
 - Control.Print.printDepth := 100;
 val it = () : unit'
-- Parse.parseFile "tests/if_none.sml";
+- Parse.parseFile "tests/if_option.sml";
 ...
 ```
 
-The thing we're really looking for here is if the test portion of the `if` contains `= NONE`, so we can isolate the test portion of the two if expressions in this AST, and find what they look like. It turns out that they parse almost identically, as a FlatAppExp, so we can just hard code that into our check. This gives us code like so:
-
-```
-   fun is_sym sym item =
-       case item of
-           MarkExp (exp, _) => is_sym sym exp
-         | SeqExp [exp] => is_sym sym exp
-         | VarExp [s] => Symbol.name s = sym
-         | _ => false
-
-   fun find_option_check exp =	
-       case exp of
-           FlatAppExp [f1, f2, f3] => is_sym "=" (#item f2) andalso is_sym "NONE" (#item f3)
-         | _ => false
-
-   fun check exp =
-       case exp	of
-           IfExp {thenCase, elseCase, test} => if find_option_check test
-                                               then [(exp, NONE)]
-                                               else []
-         | _ => []
-```
+The thing we're really looking for here is if the test portion of the `if` contains `= NONE`, so we can isolate the test portion of the two if expressions in this AST, and find what they look like. = and NONE both parse as regular VarExps, so we can search for those two next to each other in the test portion of an if. The code for this can be found in `checkers/if_option.sml`.
 
 Then we can add our warning and hint messsages:
 
