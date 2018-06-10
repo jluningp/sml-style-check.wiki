@@ -22,7 +22,7 @@ This is not only a case of [boolean blindness](https://existentialtype.wordpress
 
 We'll first create a file `checkers/if_option.sml`. In that file, we'll define our three values necessary for a style rule. 
 
-1. Check
+The difficult one here is `check`. 
 
 To determine how to check if an AST looks like a use of `if x = NONE then ...`, we'll first try out some examples in the REPL. We'll use a test file that looks like this:
 
