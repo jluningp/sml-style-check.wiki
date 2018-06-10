@@ -1,3 +1,5 @@
+### Boolean Blindness
+
 A common style problem we see in student's code revolves around when to use if...then...else expressions and when to use case expressions. Students, who are usually very comfortable with languages that don't have case expressions/statements, will use if...then...else even when a case expression would do the job better. A classic example of this when casing on the value of an option, students will write
 
 ```
@@ -19,6 +21,8 @@ case opt of
 ```
 
 This is not only a case of [boolean blindness](https://existentialtype.wordpress.com/2011/03/15/boolean-blindness/) in the worst way, since it'll give you non-exhaustive binding warnings everywhere, but it also causes students to run into confusing type errors when their options don't contain equality types. We'd like to be able to write a style rule against this. 
+
+### Making a Rule
 
 We'll first create a file `checkers/if_option.sml`. In that file, we'll define our three values necessary for a style rule. 
 
@@ -77,6 +81,8 @@ Then we can add our warning and hint messsages:
 
 The full structure for this can be found in `checkers/if_option.sml`. 
 
+### Adding the Rule to the Checker 
+
 Now we can add this file to the `sources.cm` and to the rules list. 
 
 ```
@@ -94,6 +100,8 @@ main/style.sml
   val checkers = [...,
 	         (IfOption.check, IfOption.warning, IfOption.hint)]
 ```
+
+### Trying It Out
 
 Now, we can run it! 
 
