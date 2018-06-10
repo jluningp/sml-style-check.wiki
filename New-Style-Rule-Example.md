@@ -20,7 +20,7 @@ case opt of
   | SOME y => <some case>
 ```
 
-This is not only a case of [boolean blindness](https://existentialtype.wordpress.com/2011/03/15/boolean-blindness/) in the worst way, since it'll give you non-exhaustive binding warnings everywhere, but it also causes students to run into confusing type errors when their options don't contain equality types. We'd like to be able to write a style rule against this. 
+This is not only a case of [boolean blindness](https://existentialtype.wordpress.com/2011/03/15/boolean-blindness/) in the worst way, since it'll give you non-exhaustive binding warnings everywhere, but it also causes syou to run into confusing type errors when the option doesn't contain an equality type. We'd like to be able to write a style rule against this. 
 
 ### Making a Rule
 
